@@ -1,0 +1,138 @@
+@font-face {
+  font-family: "Roboto";
+  font-weight: 100;
+  src: url("Roboto-Thin.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Thin.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Thin.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Thin.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Thin.otf") format("opentype"), url("Roboto-Thin.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 100;
+  src: url("Roboto-ThinItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-ThinItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-ThinItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-ThinItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-ThinItalic.otf") format("opentype"), url("Roboto-ThinItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: oblique;
+  font-weight: 100;
+  src: url("Roboto-ThinItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-ThinItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-ThinItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-ThinItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-ThinItalic.otf") format("opentype"), url("Roboto-ThinItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 300;
+  src: url("Roboto-Light.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Light.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Light.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Light.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Light.otf") format("opentype"), url("Roboto-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 300;
+  src: url("Roboto-LightItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-LightItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-LightItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-LightItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-LightItalic.otf") format("opentype"), url("Roboto-LightItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: oblique;
+  font-weight: 300;
+  src: url("Roboto-LightItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-LightItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-LightItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-LightItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-LightItalic.otf") format("opentype"), url("Roboto-LightItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 400;
+  src: url("Roboto-Regular.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Regular.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Regular.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Regular.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Regular.otf") format("opentype"), url("Roboto-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 400;
+  src: url("Roboto-Italic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Italic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Italic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Italic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Italic.otf") format("opentype"), url("Roboto-Italic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: oblique;
+  font-weight: 400;
+  src: url("Roboto-Italic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Italic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Italic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Italic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Italic.otf") format("opentype"), url("Roboto-Italic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 500;
+  src: url("Roboto-Medium.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Medium.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Medium.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Medium.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Medium.otf") format("opentype"), url("Roboto-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 500;
+  src: url("Roboto-MediumItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-MediumItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-MediumItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-MediumItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-MediumItalic.otf") format("opentype"), url("Roboto-MediumItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: oblique;
+  font-weight: 500;
+  src: url("Roboto-MediumItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-MediumItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-MediumItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-MediumItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-MediumItalic.otf") format("opentype"), url("Roboto-MediumItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 700;
+  src: url("Roboto-Bold.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Bold.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Bold.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Bold.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Bold.otf") format("opentype"), url("Roboto-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 700;
+  src: url("Roboto-BoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-BoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-BoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-BoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-BoldItalic.otf") format("opentype"), url("Roboto-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: oblique;
+  font-weight: 700;
+  src: url("Roboto-BoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-BoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-BoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-BoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-BoldItalic.otf") format("opentype"), url("Roboto-BoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 900;
+  src: url("Roboto-Black.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-Black.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-Black.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-Black.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-Black.otf") format("opentype"), url("Roboto-Black.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 900;
+  src: url("Roboto-BlackItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-BlackItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-BlackItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-BlackItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-BlackItalic.otf") format("opentype"), url("Roboto-BlackItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: oblique;
+  font-weight: 900;
+  src: url("Roboto-BlackItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("Roboto-BlackItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Roboto-BlackItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("Roboto-BlackItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("Roboto-BlackItalic.otf") format("opentype"), url("Roboto-BlackItalic.ttf") format("truetype");
+}

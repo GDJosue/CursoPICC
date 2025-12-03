@@ -1,0 +1,115 @@
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 300;
+  src: url("OpenSans-Light.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-Light.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-Light.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-Light.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-Light.otf") format("opentype"), url("OpenSans-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 300;
+  src: url("OpenSans-LightItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-LightItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-LightItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-LightItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-LightItalic.otf") format("opentype"), url("OpenSans-LightItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "OpenSans";
+  font-style: oblique;
+  font-weight: 300;
+  src: url("OpenSans-LightItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-LightItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-LightItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-LightItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-LightItalic.otf") format("opentype"), url("OpenSans-LightItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 400;
+  src: url("OpenSans-Regular.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-Regular.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-Regular.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-Regular.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-Regular.otf") format("opentype"), url("OpenSans-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 400;
+  src: url("OpenSans-Italic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-Italic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-Italic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-Italic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-Italic.otf") format("opentype"), url("OpenSans-Italic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "OpenSans";
+  font-style: oblique;
+  font-weight: 400;
+  src: url("OpenSans-Italic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-Italic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-Italic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-Italic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-Italic.otf") format("opentype"), url("OpenSans-Italic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 500;
+  src: url("OpenSans-SemiBold.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-SemiBold.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-SemiBold.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-SemiBold.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-SemiBold.otf") format("opentype"), url("OpenSans-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 500;
+  src: url("OpenSans-SemiBoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-SemiBoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-SemiBoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-SemiBoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-SemiBoldItalic.otf") format("opentype"), url("OpenSans-SemiBoldItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "OpenSans";
+  font-style: oblique;
+  font-weight: 500;
+  src: url("OpenSans-SemiBoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-SemiBoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-SemiBoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-SemiBoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-SemiBoldItalic.otf") format("opentype"), url("OpenSans-SemiBoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 700;
+  src: url("OpenSans-Bold.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-Bold.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-Bold.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-Bold.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-Bold.otf") format("opentype"), url("OpenSans-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 700;
+  src: url("OpenSans-BoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-BoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-BoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-BoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-BoldItalic.otf") format("opentype"), url("OpenSans-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "OpenSans";
+  font-style: oblique;
+  font-weight: 700;
+  src: url("OpenSans-BoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-BoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-BoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-BoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-BoldItalic.otf") format("opentype"), url("OpenSans-BoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 800;
+  src: url("OpenSans-ExtraBold.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-ExtraBold.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-ExtraBold.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-ExtraBold.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-ExtraBold.otf") format("opentype"), url("OpenSans-ExtraBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "OpenSans";
+  font-weight: 800;
+  src: url("OpenSans-ExtraBoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-ExtraBoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-ExtraBoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-ExtraBoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-ExtraBoldItalic.otf") format("opentype"), url("OpenSans-ExtraBoldItalic.ttf") format("truetype");
+  font-style: italic;
+}
+@font-face {
+  font-family: "OpenSans";
+  font-style: oblique;
+  font-weight: 800;
+  src: url("OpenSans-ExtraBoldItalic.eot");
+  /* IE9 Compat Modes */
+  src: url("OpenSans-ExtraBoldItalic.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("OpenSans-ExtraBoldItalic.woff2") format('woff2'), /* Super Modern Browsers */ url("OpenSans-ExtraBoldItalic.woff") format('woff'), /* Pretty Modern Browsers */ url("OpenSans-ExtraBoldItalic.otf") format("opentype"), url("OpenSans-ExtraBoldItalic.ttf") format("truetype");
+}

@@ -1,0 +1,80 @@
+@font-face {
+  font-family: "FSAlbert";
+  font-style: normal;
+  font-weight: 100;
+  src: url("FSAlbertWeb-Thin.woff") format('woff2'), 
+	   url("FSAlbertWeb-Thin.woff") format('woff'), 
+	   url("FSAlbertWeb-Thin.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: italic;
+  font-weight: 100;
+  src: url("FSAlbertWeb-ThinItalic.woff") format('woff2'), 
+	   url("FSAlbertWeb-ThinItalic.woff") format('woff'), 
+	   url("FSAlbertWeb-ThinItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: normal;
+  font-weight: 300;
+  src: url("FSAlbertWeb-Light.woff") format('woff2'), 
+	   url("FSAlbertWeb-Light.woff") format('woff'), 
+	   url("FSAlbertWeb-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: italic;
+  font-weight: 300;
+  src: url("FSAlbertWeb-LightItalic.woff") format('woff2'), 
+	   url("FSAlbertWeb-LightItalic.woff") format('woff'), 
+	   url("FSAlbertWeb-LightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: normal;
+  font-weight: 400;
+  src: url("FSAlbertWeb-Regular.woff") format('woff2'), 
+	   url("FSAlbertWeb-Regular.woff") format('woff'), 
+	   url("FSAlbertWeb-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: italic;
+  font-weight: 400;
+  src: url("FSAlbertWeb-Italic.woff") format('woff2'), 
+	   url("FSAlbertWeb-Italic.woff") format('woff'), 
+	   url("FSAlbertWeb-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: normal;
+  font-weight: 700;
+  src: url("FSAlbertWeb-Bold.woff") format('woff2'), 
+	   url("FSAlbertWeb-Bold.woff") format('woff'), 
+	   url("FSAlbertWeb-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: italic;
+  font-weight: 700;
+  src: url("FSAlbertWeb-BoldItalic.woff") format('woff2'), 
+	   url("FSAlbertWeb-BoldItalic.woff") format('woff'), 
+	   url("FSAlbertWeb-BoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "FSAlbert";
+  font-style: normal;
+  font-weight: 900;
+  src: url("FSAlbertWeb-ExtraBold.woff") format('woff2'), 
+	   url("FSAlbertWeb-ExtraBold.woff") format('woff'), 
+	   url("FSAlbertWeb-ExtraBold.ttf") format("truetype");
+}

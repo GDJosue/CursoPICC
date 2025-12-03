@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Sacramento";
+  font-weight: 400;
+  src: url("Sacramento-Regular.eot");
+  /* IE9 Compat Modes */
+  src: url("Sacramento-Regular.eot?#iefix") format('embedded-opentype'), /* IE6-IE8 */ url("Sacramento-Regular.woff2") format('woff2'), /* Super Modern Browsers */ url("Sacramento-Regular.woff") format('woff'), /* Pretty Modern Browsers */ url("Sacramento-Regular.otf") format("opentype"), url("Sacramento-Regular.ttf") format("truetype");
+}

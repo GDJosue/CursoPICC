@@ -1,0 +1,415 @@
+///////////////////////////////////////////////////////////////////////////////////////////////
+/*  
+	Class: RWDDataTracking
+	   
+	Copyright 2015, Allen Communication Learning Services (http://www.allencomm.com)
+	
+	Base class for all data tracking. 
+	
+	Changes: 9/2/15  - Renamed "logDebugMessage" to "debugMessage" (for consistency with shell)
+					 - Added additional debug messages
+			 9/16/15 - Added "shouldTestConnection" variable to control whether "checkConnection" 
+					   should be called.
+			 10/8/15 - Defined exit element.
+*/
+///////////////////////////////////////////////////////////////////////////////////////////////
+
+/*
+	Define class.
+*/
+var RWDDataTracking = Class.extend(function(){
+      
+		// Constants
+	this.TYPE_NONE					= "NONE";						// Indicates no external data tracking (i.e., in-memory only).
+	this.TYPE_SCORM12				= "SCORM_1.2";					// Indicates SCORM 1.2 data tracking
+	this.TYPE_SCORM2004				= "SCORM_2004";					// Indicates SCORM 2004 data tracking
+	this.TYPE_CUSTOM				= "CUSTOM";						// Indicates custom data tracking (defined within the project's custom code).
+	this.ELEM_BOOKMARK				= "course_bookmark";			// Element ID for the course bookmark.
+	this.ELEM_COURSECOMPLETION		= "course_completion";			// Element ID for the course completion status.
+	this.ELEM_COURSEDATA			= "course_data";				// Element ID for the course data.
+	this.ELEM_COURSESCORE			= "course_score";				// Element ID for the course score.
+	this.ELEM_COURSESUCCESS			= "course_success";				// Element ID for the course pass/fail status.
+	this.ELEM_COURSETIME			= "course_time";				// Element ID for the cumulative course time.
+	this.ELEM_SESSIONTIME			= "session_time";				// Element ID for the session time.
+	this.ELEM_LAUNCHDATA			= "launch_data";				// Element ID for the launch data.
+	this.ELEM_LEARNERID				= "learner_id";					// Element ID for the learner ID.
+	this.ELEM_LEARNERNAME			= "learner_name";				// Element ID for the learner Name.
+	this.ELEM_EXIT					= "exit_status";				// Element ID for the exit status.
+	this.DEFAULT_LEARNERNAME		 = "Learner, Unknown";			// Default learner name (if not defined)
+	this.STATUS_BROWSED				= "browsed";					// Indicates course browsed.
+	this.STATUS_COMPLETE			= "completed";					// Indicates course completion.
+	this.STATUS_FAILED				= "failed";						// Indicates course failed.
+	this.STATUS_INCOMPLETE			= "incomplete";					// Indicates course started/incomplete.
+	this.STATUS_NOTATTEMPTED		= "not attempted";				// Indicates course not attempted.
+	this.STATUS_PASSED				= "passed";						// Indicates course passed.
+	this.STATUS_UNKNOWN				= "unknown";					// Indicates an unknown status.
+	this.NATIVE_STATUS_BROWSED		= null;							// Native course browsed status.
+	this.NATIVE_STATUS_COMPLETE		= null;							// Native course completion status.
+	this.NATIVE_STATUS_FAILED		= null;							// Native course failed status.
+	this.NATIVE_STATUS_INCOMPLETE   = null;							// Native course started/incomplete status.
+	this.NATIVE_STATUS_NOTATTEMPTED = null;							// Native course not attempted status.
+	this.NATIVE_STATUS_PASSED		= null;							// Native course passed status.
+	this.NATIVE_STATUS_UNKNOWN		= null;							// Native an unknown status status.
+	this.SUCCESS					= 0;							// Indicates success (no errors).
+	this.ERROR_SAVE					= -2;							// Indicates a general save/commit error.
+	this.ERROR_GENERAL				= -1;							// Indicates a general error.
+	this.ERROR_INIT					= -4;							// Indicates a general initialization error.
+	this.ERROR_LOAD					= -3;							// Indicates a general load error.
+	this.ERROR_TERMINATE			= -5;							// Indicates a general termination/exit error.	
+	
+	this.DEFAULT_INACTIVITY			= 10;							// Default data invactivity (in minutes).
+	this.TIMEOUT_SERVERRESPONSE		= 120000;						// Indicates the timeout (in milliseconds) to wait for a server response.
+
+		// Public variables
+	this.type				  = this.TYPE_NONE;						// Data-tracking type (SCORM, AICC, etc.)
+	this.debugEnabled		  = false;								// Indicates whether debug mode is active
+	this.shouldKeepAlive	  = false;								// Indicates whether the course should commit data after a period of inactivity (to keep the session alive).
+	this.shouldTestConnection = false;								// Indicates whether the user's connection should be actively tested
+	this.keepAliveMinutes	  = this.DEFAULT_INACTIVITY;			// Number of inactive minutes before an automatic commit (to keep the session alive).
+	this.isFirstTimeLearner	  = true;								// Indicates whether a learner has entered the course for the first time
+	this.isSaving			  = false;								// Indicates whether data is in the process of saving.
+	this.hasSaved			  = false;								// Indicates whether data has saved	
+	this.hasLoadedData		  = false;								// Indicates whether data has loaded.
+	this.hasTerminated		  = false;								// Indicates whether the LMS connection has terminated
+	this.lastErrorCode		  = null;								// The last known data-tracking error code
+	this.lastErrorMessage	  = null;								// The last known data-tracking error message
+	this.lostAPICallback	  = null;								// Callback dealing with lost LMS APIs.
+
+		// Protected variables
+	this.p_initRoutineIndex	 = 0;									// Initialization routine index
+	this.p_initRoutine		 = null;								// Initialization routine list	
+	this.p_initCallback		 = null;								// Initialization callback
+	this.p_saveCallback		 = null;								// Save/commit callback
+	this.p_terminateCallback = null;								// Terminate callback
+	this.p_loadedData		 = null;								// Initial data loaded
+	this.p_saveData			 = null;								// Data to save
+	this.p_startTime		 = null;								// Session start time
+	this.p_courseTime		 = null;								// Overall course time (loaded)
+	this.p_inactiveTimerID	 = -1;									// Inactivity/session-alive timer ID
+
+	/*
+		constructor
+	*/
+    this.constructor = function(){  };
+
+	///////////////////////////////////////////////////////////////////////////////////////////////
+	// INITIALIZATION
+	///////////////////////////////////////////////////////////////////////////////////////////////
+
+	/*
+		Initialize the data tracking and load the initial data.
+
+		Data passed via the callback: { launchData:		 String,		// SCO-specific launch data set within LMS
+									    learnerFirstName:String,		// Learner's first name
+									    learnerLastName: String,		// Learner's last name
+									    learnerID:		 String,		// Learner's UID
+									    bookmark:		 String,		// Course bookmark (generally a page/activity GUID)
+									    courseCompletion:String,		// Course completion status
+										courseSuccess:	 String,		// Course success (pass/fail) status
+									    courseData:		 String,		// Course/suspend data
+									    courseScore:	 int,			// Course score (0 to 100, or NaN)
+									    courseTime:		 Number }		// Cumulative course time (in seconds)
+
+		Parameters:
+			initCallback - Initialization callback: function(success:Boolean, data:Object)
+
+		Returns:
+			true if initialization process started successfully; false if an error.
+	*/
+	this.initialize = function(initCallback /*Function*/) /*Boolean*/
+	{
+		this.p_initCallback = initCallback;
+
+		this.p_initRoutineIndex = 0;
+		this.p_initRoutine = new Array(this.initializeVariables, this.initializeConnection, this.load);			
+		this.continueInitialization();
+
+		return true;
+	};
+
+	/*
+		Initialize the connection with the LMS (if any).
+
+		Returns:
+			true if the initialization routine can continue; false to stop (continue must be called manually).
+	*/
+	this.initializeConnection = function() /*Boolean*/
+	{	
+		return true;
+	};
+
+	/*
+		Initialize the variables.
+
+		Returns:
+			true if the initialization routine can continue; false to stop (continue must be called manually).
+	*/
+	this.initializeVariables = function() /*Boolean*/
+	{
+		this.p_loadedData	   = new Object();
+		this.p_saveData		   = null;
+		this.p_inactiveTimerID = -1;
+		this.p_startTime	   = new Date().getTime();
+		this.isSaving  		   = false;
+		this.hasLoadedData	   = false;
+		this.lastErrorCode	   = null;
+		this.lastErrorMessage  = null;
+
+		return true;
+	};
+
+	/*
+		Continue with the next initialization routine.
+	*/
+	this.continueInitialization = function()
+	{
+		if ((this.p_initRoutine) && (this.p_initRoutineIndex < this.p_initRoutine.length))
+		{
+			var nextRoutine = this.p_initRoutine[this.p_initRoutineIndex];
+			this.p_initRoutineIndex++;
+
+			var shouldContinue = nextRoutine();
+			if (shouldContinue)
+				this.continueInitialization();
+		}
+			// Finish initialization (but break call chain to help with debugging)
+		else	
+			setTimeout(this.onInitializationComplete, 10);
+	};
+
+	/*
+		Event handler triggered once the data tracking has initialized.
+
+		Calls initialization callback (in the shell).
+	*/
+	this.onInitializationComplete = function()
+	{
+		if (this.debugEnabled) this.debugMessage("RWDDataTracking.onInitializationComplete");
+		
+			// Signal completion
+		if (this.p_initCallback)
+			this.p_initCallback(true, this.p_loadedData);
+
+			// Free memory
+		this.p_loadedData = null;
+	};
+
+	/*
+		Event handler triggered if the data tracking fails to properly initialize.
+
+		Calls initialization callback (in the shell).
+
+		Parameters:
+			error - Error data:	{ code:	   int,			// (Default = ERROR_INIT) Error code.
+								  message: String }		// Error message.
+	*/
+	this.onInitializationError = function(error /*Object*/)
+	{
+		if (this.debugEnabled) this.debugMessage("RWDDataTracking.onInitializationError: " + error);
+
+		if (!error)
+			error = {};
+		if (typeof error.code == "undefined")
+			error.code = this.ERROR_INIT;
+
+			// Terminate the connection
+		this.terminate();
+
+			// Log the error
+		this.logResult(error);
+
+			// Signal failure
+		if (this.p_initCallback)
+			this.p_initCallback(false);
+	};
+
+	///////////////////////////////////////////////////////////////////////////////////////////////
+	// TIMING DATA
+	///////////////////////////////////////////////////////////////////////////////////////////////
+
+	/*
+		Get the elapsed session time.
+
+		Returns:
+			The session time, in seconds.
+	*/
+	this.sessionTime = function() /*Number*/
+	{
+		if (!this.p_startTime)
+			return 0;
+		else
+			return (new Date().getTime() - this.p_startTime) / 1000;
+	};
+
+	/*
+		Get the cumulative course time.
+		
+		Returns:
+			The course time, in seconds.
+	*/
+	this.courseTime = function() /*Number*/
+	{
+		if (this.p_courseTime)
+			return this.p_courseTime + this.sessionTime;
+		else
+			return this.sessionTime;
+	};
+
+	/*
+		Format the specified time to the native format.
+			
+		Parameters:
+			rawTime - Time (in seconds).
+				
+		Returns:
+			The formatted time in HH:MM:SS format.
+	*/
+	this.secondsToNativeTime = function(rawTime /*Number*/) /*String*/
+	{
+		var intHours   = Math.min(Math.floor(rawTime / 60 / 60), 99);
+		var intMinutes = Math.floor(rawTime / 60 - (60 * intHours));
+		var intSeconds = Math.round(rawTime - (60 * 60 * intHours) - (60 * intMinutes));
+				
+			// Ensure compliance
+		if (intSeconds >= 60)
+		{
+			intSeconds = 0;
+			intMinutes ++;
+		}
+			
+		if (intMinutes >= 60)
+		{
+			intMinutes = 0;
+			intHours ++;
+		}
+			
+		if (intHours > 99)
+			intHours = 99;
+		
+		return (intHours < 10 ? "0" : "") + intHours + ":" + (intMinutes < 10 ? "0" : "") + intMinutes + ":" + (intSeconds < 10 ? "0" : "") + intSeconds;
+	};
+
+	/*
+		Get the specified (formatted) time in seconds.
+	
+		Parameters:
+			formattedTime - Formatted time (in HH:MM:SS format).
+		
+		Returns:
+			The time in seconds.
+	*/
+	this.nativeTimeToSeconds = function(formattedTime /*String*/) /*Number*/
+	{
+		if (!formattedTime)
+			return 0;
+
+		var timeSegments = formattedTime.split(":");
+		var intHours     = parseInt(timeSegments[0]);
+		var intMinutes   = parseInt(timeSegments[1]);
+		var intSeconds   = parseInt(timeSegments[2]);
+		
+			// Ensure compliance
+		if (isNaN(intHours))
+			intHours = 0;
+		if (isNaN(intMinutes))
+			intMinutes = 0;
+		if (isNaN(intSeconds))
+			intSeconds = 0;
+	
+		return intSeconds + (intMinutes * 60) + (intHours * 3600);
+	};
+
+	///////////////////////////////////////////////////////////////////////////////////////////////
+	// LOAD DATA
+	///////////////////////////////////////////////////////////////////////////////////////////////
+
+	/*
+		Load data (only called once).
+
+		Returns:
+			true if initialization can continue; false to wait.
+	*/
+	this.load = function() /*Boolean*/
+	{
+		return true;
+	};
+
+	/*
+		Event hander triggered once the data has loaded.
+	*/
+	this.onLoadComplete = function()
+	{
+		this.hasLoadedData = true;
+		this.logResult({code:this.SUCCESS});
+
+			// Capture course time
+		this.p_courseTime = this.p_loadedData ? this.p_loadedData.courseTime : 0;
+
+			// See if first-time learner		
+		var completionStatus = this.p_loadedData ? this.p_loadedData.courseCompletion : null;
+		this.isFirstTimeLearner = ((!completionStatus) || (completionStatus == this.STATUS_NOTATTEMPTED) || (completionStatus == this.STATUS_UNKNOWN));
+
+		this.continueInitialization();
+	}
+
+	/*
+		Event hander triggered if the data fails to load.
+
+		Parameters:
+			error - Error data:	{ code:	   int,			// (Default = ERROR_LOAD) Error code.
+								  message: String }		// Error message.
+	*/
+	this.onLoadError = function(error /*Object*/)
+	{
+		if (!error)
+			error = {};
+		if (typeof error.code == "undefined")
+			error.code = this.ERROR_LOAD;
+
+		this.hasLoadedData	    = false;
+		this.isFirstTimeLearner = true;
+
+			// Log the error
+		this.logResult(error);
+
+			// Finish initialization
+		this.onInitializationError(error);
+	};
+
+	/*
+		Get the specified data element.
+	
+		Parameters:
+			elementID - ID of the element.
+
+		Returns:
+			The requested data-element value.
+	*/
+	this.getValue = function(elementID /*String*/) /*Variant*/
+	{
+		return null;
+	};
+
+	///////////////////////////////////////////////////////////////////////////////////////////////
+	// SAVE DATA
+	///////////////////////////////////////////////////////////////////////////////////////////////
+
+	/*
+		Set the specified data element.
+	
+		Parameters:
+			elementID    - ID of the element.
+			elementValue - Value to set.
+	*/
+	this.setValue = function(elementID /*String*/, elementValue /*Variant*/)	{	};
+
+	/*
+		Save the specified data back to the LMS.
+
+		Parameters:
+			data	 - Data to save: { bookmark:	    String,			// Course bookmark (generally a page/activity GUID)
+									   courseCompletion:String,			// Course completion status
+									   courseSuccess:	String,			// Course success status (pass/fail)
+									   courseData:	    String,			// Course/suspend data
+									   courseScore:	    int,			// Course score (0 to 100)
+					

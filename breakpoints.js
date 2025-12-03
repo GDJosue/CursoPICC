@@ -1,0 +1,1 @@
+var allencommBreakpoints = breakpoints = {"lg": "992px","md": "769px","sm": "544px","xs": "0px","xl": "1200px"};
